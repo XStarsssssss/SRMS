@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Edit Student</h1>
+        <p>Update student information below.</p>
+    </header>
+
+    <main>
+        <form action="/students/<%= student.id %>" method="POST">
+            <input type="hidden" name="_method" value="PUT">
+
+            <label for="name">Student Name</label>
+            <input type="text" id="name" name="name" value="<%= student.name %>" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" value="<%= student.email %>" required>
+
+            <label for="grade">Grade</label>
+            <select id="grade" name="grade" required>
+                <option value="Grade 12" <%= student.grade === 'Grade 12' ? 'selected' : '' %>> Grade 12 </option>
+                <option value="Grade 11" <%= student.grade === 'Grade 11' ? 'selected' : '' %>> Grade 11</option>
+                <option value="Grade 10" <%= student.grade === 'Grade 10' ? 'selected' : '' %>> Grade 10 </option>
+                <option value="Grade 9" <%= student.grade === 'Grade 9' ? 'selected' : '' %>> Grade 9 </option>
+                <option value="Grade 8" <%= student.grade === 'Grade 8' ? 'selected' : '' %>> Grade 8 </option>
+                <option value="Grade 7" <%= student.grade === 'Grade 7' ? 'selected' : '' %>> Grade 7 </option>
+                <option value="Grade 6" <%= student.grade === 'Grade 6' ? 'selected' : '' %>> Grade 6 </option>
+                <option value="Grade 5" <%= student.grade === 'Grade 5' ? 'selected' : '' %>> Grade 5 </option>
+                <option value="Grade 4" <%= student.grade === 'Grade 4' ? 'selected' : '' %>> Grade 4 </option>
+                <option value="Grade 3" <%= student.grade === 'Grade 3' ? 'selected' : '' %>> Grade 3 </option>
+                <option value="Grade 2" <%= student.grade === 'Grade 2' ? 'selected' : '' %>> Grade 2 </option>
+                <option value="Grade 1" <%= student.grade === 'Grade 1' ? 'selected' : '' %>> Grade 1 </option>
+            </select>
+            <button type="submit">Update Student</button>
+        </form>
+        <a href="/students">Back to Student List</a>
+    </main>
+</body>
+</html>

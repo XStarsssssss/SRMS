@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <a href="/students" class="brand">SRMS<span>.</span></a>
+            <nav class="topbar-nav">
+                <a href="/students" class="nav-link active">Students</a>
+                <a href="/students/add" class="nav-button">Add Student</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="page-heading">
+                <div>
+                    <p class="eyebrow">STUDENT MANAGEMENT</p>
+                    <h1>Student Overview</h1>
+                    <p class="page-description">Manage student records and view class statistics.</p>
+                </div>
+                <a href="/students/add" class="primary-button">+ Add Student</a>
+            </section>
+
+            <section class="stats-grid" aria-label="Student statistics">
+                <article class="stat-card">
+                    <p class="stat-label">Total Students</p>
+                    <p class="stat-value"><%= totalStudents === undefined ? 0 : totalStudents %></p>
+                    <p class="stat-note">All registered students</p>
+                </article>
+
+                <article class="stat-card">
+                    <p class="stat-label">Grade 1</p>
+                    <p class="stat-value"><%= grade1Students %></p>
+                    <p class="stat-note">Registered students</p>
+                </article>
+
+                <article class="stat-card">
+                    <p class="stat-label">Grade 2</p>
+                    <p class="stat-value"><%= grade2Students %></p>
+                    <p class="stat-note">Registered students</p>
+                </article>
+
+                <article class="stat-card">
+                    <p class="stat-label">Grade 3</p>
+                    <p class="stat-value"><%= grade3Students %></p>
+                    <p class="stat-note">Registered students</p>
+                </article>
+
+                <article class="stat-card">
+                    <p class="stat-label">Grade 4</p>
+                    <p class="stat-value"><%= grade4Students %></p>
+                    <p class="stat-note">Registered students</p>
+                </article>
+
+                <article class="stat-card">
+                    <p class="stat-label">Grade 5</p>
+                    <p class="stat-value"><%= grade5Students %></p>
+                    <p class="stat-note">Registered students</p>
+                </article>
+
+                <article class="stat-card">
+                    <p class="stat-label">Grade 6</p>
+                    <p class="stat-value"><%= grade6Students %></p>
+                    <p class="stat-note">Registered students</p>
+                </article>
+
+                <article class="stat-card">
+                    <p class="stat-label">Grade 7</p>
+                    <p class="stat-value"><%= grade7Students %></p>
+                    <p class="stat-note">Registered students</p>
+                </article>
+
+                <article class="stat-card">
+                    <p class="stat-label">Grade 8</p>
+                    <p class="stat-value"><%= grade8Students %></p>
+                    <p class="stat-note">Registered students</p>
+                </article>
+
+                <article class="stat-card">
+                    <p class="stat-label">Grade 9</p>
+                    <p class="stat-value"><%= grade9Students %></p>
+                    <p class="stat-note">Registered students</p>
+                </article>
+
+                <article class="stat-card">
+                    <p class="stat-label">Grade 10</p>
+                    <p class="stat-value"><%= grade10Students %></p>
+                    <p class="stat-note">Registered students</p>
+                </article>
+
+                <article class="stat-card">
+                    <p class="stat-label">Grade 11</p>
+                    <p class="stat-value"><%= grade11Students %></p>
+                    <p class="stat-note">Registered students</p>
+                </article>
+
+                <article class="stat-card">
+                    <p class="stat-label">Grade 12</p>
+                    <p class="stat-value"><%= grade12Students %></p>
+                    <p class="stat-note">Registered students</p>
+                </article>
+            </section>
+
+            <section class="content-panel">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">RECORDS</p>
+                        <h2>Students List</h2>
+                    </div>
+                    <span class="result-count"><%= totalResults %> results</span>
+                </div>
+
+                <form action="/students" method="GET" class="filter-form">
+                    <input type="text" name="search" placeholder="Search by name or email..." value="<%= search %>" aria-label="Search by name or email" >
+
+                    <select name="grade" aria-label="Filter by grade">
+                        <option value="">All Grades</option>
+                        <option value="Grade 1" <%= selectedGrade === 'Grade 1' ? 'selected' : '' %>>Grade 1</option>
+                        <option value="Grade 2" <%= selectedGrade === 'Grade 2' ? 'selected' : '' %>>Grade 2</option>
+                        <option value="Grade 3" <%= selectedGrade === 'Grade 3' ? 'selected' : '' %>>Grade 3</option>
+                        <option value="Grade 4" <%= selectedGrade === 'Grade 4' ? 'selected' : '' %>>Grade 4</option>
+                        <option value="Grade 5" <%= selectedGrade === 'Grade 5' ? 'selected' : '' %>>Grade 5</option>
+                        <option value="Grade 6" <%= selectedGrade === 'Grade 6' ? 'selected' : '' %>>Grade 6</option>
+                        <option value="Grade 7" <%= selectedGrade === 'Grade 7' ? 'selected' : '' %>>Grade 7</option>
+                        <option value="Grade 8" <%= selectedGrade === 'Grade 8' ? 'selected' : '' %>>Grade 8</option>
+                        <option value="Grade 9" <%= selectedGrade === 'Grade 9' ? 'selected' : '' %>>Grade 9</option>
+                        <option value="Grade 10" <%= selectedGrade === 'Grade 10' ? 'selected' : '' %>>Grade 10</option>
+                        <option value="Grade 11" <%= selectedGrade === 'Grade 11' ? 'selected' : '' %>>Grade 11</option>
+                        <option value="Grade 12" <%= selectedGrade === 'Grade 12' ? 'selected' : '' %>>Grade 12</option>
+                    </select>
+
+                    <button type="submit" class="dark-button">Search</button>
+                    <a href="/students" class="reset-link">Reset</a>
+                </form>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th class="id-column">ID</th>
+                                <th>Student Name</th>
+                                <th>Email Address</th>
+                                <th>Grade</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if (students.length > 0) { %>
+                                <% students.forEach((student) => { %>
+                                    <tr>
+                                        <td class="id-cell">#<%= student.id %></td>
+                                        <td class="student-name"><%= student.name %></td>
+                                        <td><%= student.email %></td>
+                                        <td><span class="grade-tag"><%= student.grade %></span></td>
+                                        <td>
+                                            <div class="row-actions">
+                                                <a href="/students/<%= student.id %>" class="text-action">View</a>
+                                                <a href="/students/<%= student.id %>/edit" class="text-action">Edit</a>
+                                                <form action="/students/<%= student.id %>" method="POST" class="inline-delete-form" onsubmit="return confirm('Are you sure you want to delete this student?');">
+                                                    <input type="hidden" name="_method" value="DELETE">
+                                                    <button type="submit" class="delete-action">Delete</button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                <% }) %>
+                            <% } else { %>
+                                <tr>
+                                    <td colspan="5" class="empty-state">
+                                        <strong>No students found</strong>
+                                        <span>Try changing your search or grade filter.</span>
+                                    </td>
+                                </tr>
+                            <% } %>
+                        </tbody>
+                    </table>
+                </div>
+
+                <% if (totalPages > 1) { %>
+                    <div class="pagination">
+                        <% if (currentPage > 1) { %>
+                            <a href="/students?page=<%= currentPage - 1 %>&search=<%= encodeURIComponent(search) %>&grade=<%= encodeURIComponent(selectedGrade) %>" class="page-control">Previous</a>
+                        <% } %>
+
+                        <div class="page-numbers">
+                            <% for (let i = 1; i <= totalPages; i++) { %>
+                                <a
+                                    href="/students?page=<%= i %>&search=<%= encodeURIComponent(search) %>&grade=<%= encodeURIComponent(selectedGrade) %>"
+                                    class="page-number <%= currentPage === i ? 'current' : '' %>"
+                                ><%= i %></a>
+                            <% } %>
+                        </div>
+
+                        <% if (currentPage < totalPages) { %>
+                            <a href="/students?page=<%= currentPage + 1 %>&search=<%= encodeURIComponent(search) %>&grade=<%= encodeURIComponent(selectedGrade) %>" class="page-control">Next</a>
+                        <% } %>
+                    </div>
+                <% } %>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <span>Student Record Management System</span>
+            <span>SRMS</span>
+        </footer>
+    </div>
+</body>
+</html>
