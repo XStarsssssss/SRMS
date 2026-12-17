@@ -193,6 +193,33 @@ export async function getDashboardStats() {
     };
 }
 
+// Alternative for study only. Existing routes still use getDashboardStats().
+export async function getDashboardStatsWithMap() {
+    const students = await getAllStudents();
+    const grades = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;
+
+    // Count each student once, rather than filtering the array twelve times.
+    const countsByGrade: Record<string, number> = {};
+    for (const student of students) {
+        countsByGrade[student.grade] = (countsByGrade[student.grade] ?? 0) + 1;
+    }
+
+    // map() turns grade numbers into [field name, count] pairs.
+    // Object.fromEntries() turns those pairs into the original dashboard shape.
+    const gradeStats = Object.fromEntries(
+        grades.map(grade => [
+            `grade${grade}Students`,
+            countsByGrade[`Grade ${grade}`] ?? 0
+        ])
+    ) as Record<`grade${typeof grades[number]}Students`, number>;
+
+    return {
+        totalStudents: students.length,
+        ...gradeStats,
+        recentStudents: [...students].sort((a, b) => b.id - a.id).slice(0, 5)
+    };
+}
+
 // Pagination Students
 export async function getPaginatedStudents(
     students: Student[],
