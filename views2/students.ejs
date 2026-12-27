@@ -1,0 +1,239 @@
+<%- include('partials/top') %>
+<div id="student-app" data-initial-view="<%= initialView %>" data-student-id="<%= studentId %>">
+    <section class="page-heading">
+        <div>
+            <p class="eyebrow">STUDENT MANAGEMENT / VERSION 2</p>
+            <h1>A dashboard that stays put.</h1>
+            <p class="page-description">
+                Read, add, edit, and delete through jQuery AJAX. The document stays loaded.
+            </p>
+        </div>
+        <button id="add-student" type="button" class="primary-button">+ Add student</button>
+    </section>
+    <div class="request-strip">
+        <span>Page loaded: <time id="page-loaded"><%= loadedAt %></time></span
+        ><span>Open DevTools → Network → Fetch/XHR to follow the requests.</span>
+    </div>
+    <noscript
+        ><p class="notice error">
+            This version requires JavaScript and jQuery. Run the original version with npm run dev
+            for full-page forms.
+        </p></noscript
+    >
+    <p id="app-message" class="notice" role="status" aria-live="polite" hidden></p>
+
+    <section class="content-panel" aria-labelledby="dashboard-heading">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">GET /api/dashboard</p>
+                <h2 id="dashboard-heading">Student statistics</h2>
+            </div>
+            <button id="refresh-dashboard" type="button" class="outline-button">
+                Refresh statistics
+            </button>
+        </div>
+        <p id="dashboard-status" class="helper-text" role="status">Loading statistics…</p>
+        <div
+            id="stats-grid"
+            class="stats-grid"
+            aria-label="Total students and counts for all twelve grades"
+        ></div>
+        <details class="recent-panel">
+            <summary>Five most recently added students</summary>
+            <ul id="recent-students" class="recent-list"></ul>
+        </details>
+    </section>
+
+    <section id="editor-panel" class="content-panel" aria-labelledby="editor-title" hidden>
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">POST / PUT VIA $.ajax()</p>
+                <h2 id="editor-title">Add student</h2>
+            </div>
+            <button class="outline-button close-editor" type="button">Cancel</button>
+        </div>
+        <form id="student-form" novalidate>
+            <input id="student-id" type="hidden" />
+            <div class="field">
+                <label for="student-name">Student name</label
+                ><input
+                    id="student-name"
+                    name="name"
+                    type="text"
+                    maxlength="100"
+                    required
+                    aria-describedby="name-error"
+                />
+                <p id="name-error" class="field-error"></p>
+            </div>
+            <div class="field">
+                <label for="student-email">Email address</label
+                ><input
+                    id="student-email"
+                    name="email"
+                    type="email"
+                    maxlength="254"
+                    required
+                    aria-describedby="email-error"
+                />
+                <p id="email-error" class="field-error"></p>
+            </div>
+            <div class="field">
+                <label for="student-grade">Grade</label
+                ><select id="student-grade" name="grade" required aria-describedby="grade-error">
+                    <option value="">Select grade</option>
+                    <% grades.forEach(grade => { %>
+                    <option value="<%= grade %>"><%= grade %></option>
+                    <% }) %>
+                </select>
+                <p id="grade-error" class="field-error"></p>
+            </div>
+            <p id="form-message" class="helper-text" role="status"></p>
+            <div class="form-actions">
+                <button id="save-student" class="primary-button" type="submit">Save student</button
+                ><button class="outline-button close-editor" type="button">Cancel</button>
+            </div>
+        </form>
+    </section>
+
+    <section id="detail-panel" class="content-panel" aria-labelledby="detail-title" hidden>
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">GET /api/students/:id</p>
+                <h2 id="detail-title">Student details</h2>
+            </div>
+            <button id="close-detail" type="button" class="outline-button">Close</button>
+        </div>
+        <dl class="detail-fields">
+            <div>
+                <dt>ID</dt>
+                <dd id="detail-id"></dd>
+            </div>
+            <div>
+                <dt>Name</dt>
+                <dd id="detail-name"></dd>
+            </div>
+            <div>
+                <dt>Email</dt>
+                <dd id="detail-email"></dd>
+            </div>
+            <div>
+                <dt>Grade</dt>
+                <dd id="detail-grade"></dd>
+            </div>
+        </dl>
+        <button id="edit-detail" class="outline-button" type="button">Edit this student</button>
+    </section>
+
+    <section
+        id="delete-panel"
+        class="content-panel delete-panel"
+        aria-labelledby="delete-title"
+        hidden
+    >
+        <h2 id="delete-title">Delete student?</h2>
+        <p id="delete-summary"></p>
+        <p class="helper-text">
+            This removes the record from the shared JSON file. Confirm to send a real DELETE
+            request.
+        </p>
+        <p id="delete-message" role="status"></p>
+        <div class="form-actions">
+            <button id="confirm-delete" type="button" class="danger-button">Delete student</button
+            ><button id="cancel-delete" type="button" class="outline-button">Cancel</button>
+        </div>
+    </section>
+
+    <section class="content-panel" aria-labelledby="list-heading">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">GET /api/students/search</p>
+                <h2 id="list-heading">Student records</h2>
+            </div>
+            <span id="result-count" class="result-count">Loading…</span>
+        </div>
+        <form id="search-form" class="filter-form">
+            <div class="field search-field">
+                <label for="search-input">Name or email</label
+                ><input
+                    id="search-input"
+                    name="search"
+                    type="search"
+                    maxlength="100"
+                    placeholder="Search students…"
+                />
+            </div>
+            <div class="field">
+                <label for="grade-filter">Grade</label
+                ><select id="grade-filter" name="grade">
+                    <option value="">All grades</option>
+                    <% grades.forEach(grade => { %>
+                    <option value="<%= grade %>"><%= grade %></option>
+                    <% }) %>
+                </select>
+            </div>
+            <button class="primary-button" type="submit">Search</button
+            ><button id="reset-search" class="outline-button" type="button">Reset</button>
+        </form>
+        <p id="list-status" class="helper-text" role="status">Loading students…</p>
+        <button id="retry-list" class="outline-button" type="button" hidden>
+            Retry loading students
+        </button>
+        <div class="results-toolbar">
+            <label><input id="compact-rows" type="checkbox" /> Compact rows</label
+            ><span id="selection-count">0 selected on this page</span
+            ><button id="clear-selection" type="button" class="outline-button" disabled>
+                Clear selection
+            </button>
+        </div>
+        <div id="results-region" class="table-wrap" aria-busy="true">
+            <table id="student-table">
+                <caption class="sr-only">
+                    Student records with selection, details, editing and deletion actions
+                </caption>
+                <thead>
+                    <tr>
+                        <th>
+                            <input
+                                id="select-all"
+                                type="checkbox"
+                                disabled
+                                aria-label="Select all on this page"
+                            />
+                        </th>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Grade</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="student-rows">
+                    <tr>
+                        <td colspan="6" class="empty-state">Loading students…</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div id="pagination" class="pagination">
+            <button id="previous-page" type="button" class="outline-button" disabled>
+                Previous
+            </button>
+            <div id="page-numbers" class="page-numbers"></div>
+            <span id="page-info">Page 1</span
+            ><button id="next-page" type="button" class="outline-button" disabled>Next</button>
+        </div>
+    </section>
+    <section class="content-panel lesson-note">
+        <h2>What changed from version 1?</h2>
+        <p>
+            The first request still returns HTML. After that, jQuery sends real GET, POST, PUT, and
+            DELETE requests and renders JSON results. Successful mutations refresh the list and
+            statistics without reloading the document.
+        </p>
+        <a href="/jquery" class="text-action">Explore working jQuery examples and sample code →</a>
+    </section>
+</div>
+<script src="/vendor/jquery.js"></script>
+<script src="/assets2/students.js"></script>
+<%- include('partials/bottom') %>

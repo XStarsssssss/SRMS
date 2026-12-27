@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | SRMS jQuery</title>
+    <link rel="stylesheet" href="/assets2/style.css">
+</head>
+<body class="search-lab">
+    <div class="page-shell">
+        <header class="topbar">
+            <a href="/students" class="brand">SRMS<span> / jQuery</span></a>
+            <nav class="topbar-nav" aria-label="Main navigation">
+                <a href="/students" class="nav-link <%= page === 'students' ? 'active' : '' %>">Student dashboard</a>
+                <a href="/jquery" class="nav-link <%= page === 'examples' ? 'active' : '' %>">jQuery examples</a>
+            </nav>
+        </header>
+        <main>

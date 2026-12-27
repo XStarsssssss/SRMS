@@ -1,0 +1,495 @@
+<%- include('partials/top') %>
+<link rel="stylesheet" href="/assets2/examples.css" />
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">JQUERY / WORKING EXAMPLES</p>
+        <h1>Try it. Read it. Change it.</h1>
+        <p class="page-description">
+            Every card contains working controls and sample code. The six small demos keep their
+            handlers directly in this EJS file.
+        </p>
+    </div>
+</section>
+<section class="content-panel" aria-labelledby="api-example-title">
+    <p class="eyebrow">AJAX / JSON API</p>
+    <h2 id="api-example-title">Try a real GET request</h2>
+    <div class="filter-form">
+        <div class="field search-field">
+            <label for="api-example-search">Search text</label
+            ><input id="api-example-search" value="thant" maxlength="100" />
+        </div>
+        <button id="try-api" type="button" class="primary-button">Request JSON</button>
+    </div>
+    <pre><code id="api-example-output" aria-live="polite">Press Request JSON to inspect the API response.</code></pre>
+    <pre><code>$.ajax({
+    url: '/api/students/search',
+    method: 'GET',
+    dataType: 'json',
+    data: { search: 'thant', page: 1 }
+}).done(function (response) {
+    $('#api-example-output').text(JSON.stringify(response, null, 2));
+});</code></pre>
+</section>
+<section
+    id="jquery-playground"
+    class="content-panel playground-panel"
+    aria-labelledby="playground-title"
+>
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">SIX WORKING EXAMPLES / CLICK, TYPE, EXPERIMENT</p>
+            <h2 id="playground-title">The jQuery playground</h2>
+        </div>
+    </div>
+    <p class="helper-text">
+        Each example has its own controls, visible result, and a short code snippet. These examples
+        change this page only; they do not save or edit student records. Their working handlers are
+        at the bottom of this EJS file.
+    </p>
+
+    <div class="playground-grid">
+        <article class="demo-card" aria-labelledby="visibility-title">
+            <p class="eyebrow">01 / VISIBILITY</p>
+            <h3 id="visibility-title">Show and hide a message</h3>
+            <p class="helper-text">
+                Common use: revealing help, optional fields, or a notification.
+            </p>
+            <div id="demo-visibility-target" class="demo-output">
+                Hello! jQuery can hide me without removing me from the DOM.
+            </div>
+            <div class="demo-actions">
+                <button id="demo-hide" class="outline-button" type="button">Hide</button>
+                <button id="demo-show" class="outline-button" type="button">Show</button>
+                <button id="demo-toggle" class="outline-button" type="button">Toggle</button>
+            </div>
+            <p id="demo-visibility-status" class="helper-text" role="status">Message is visible.</p>
+            <pre><code>$('#demo-hide').on('click', function () {
+    $('#demo-visibility-target').hide();
+});
+// .show() reveals it; .toggle() switches it.</code></pre>
+        </article>
+
+        <article class="demo-card" aria-labelledby="content-title">
+            <p class="eyebrow">02 / VALUES AND CONTENT</p>
+            <h3 id="content-title">Read input and change content</h3>
+            <p class="helper-text">
+                Common use: a live preview, character counter, or updated label.
+            </p>
+            <label for="demo-message"
+                >Preview text (try typing &lt;strong&gt;Hello&lt;/strong&gt;)</label
+            >
+            <input id="demo-message" type="text" maxlength="100" value="Hello, class!" />
+            <p class="helper-text"><span id="demo-character-count">13</span> / 100 characters</p>
+            <div id="demo-content-output" class="demo-output" aria-live="polite">Hello, class!</div>
+            <button id="demo-fixed-html" class="outline-button" type="button">
+                Insert fixed HTML example
+            </button>
+            <p class="helper-text">
+                Typing uses .text(), so tags stay text. The button uses .html() with fixed markup
+                written by us. Never pass user input into .html().
+            </p>
+            <pre><code>$('#demo-message').on('input', function () {
+    $('#demo-content-output').text($(this).val());
+});
+// .html('&lt;strong&gt;Fixed markup&lt;/strong&gt;') parses HTML.</code></pre>
+        </article>
+
+        <article class="demo-card" aria-labelledby="list-title">
+            <p class="eyebrow">03 / DYNAMIC ELEMENTS</p>
+            <h3 id="list-title">Add and remove reminders</h3>
+            <p class="helper-text">Common use: editable lists and repeatable form rows.</p>
+            <form id="demo-reminder-form" class="demo-inline-form">
+                <label for="demo-reminder">New reminder</label>
+                <div class="demo-actions">
+                    <input
+                        id="demo-reminder"
+                        type="text"
+                        maxlength="80"
+                        required
+                        placeholder="e.g. Review today's lesson"
+                    />
+                    <button class="outline-button" type="submit">Add</button>
+                </div>
+            </form>
+            <ul id="demo-reminders" class="demo-reminders">
+                <li>
+                    <span>Read the jQuery handlers.</span
+                    ><button
+                        class="outline-button demo-remove"
+                        type="button"
+                        aria-label="Remove: Read the jQuery handlers."
+                    >
+                        Remove
+                    </button>
+                </li>
+            </ul>
+            <p id="demo-reminder-status" class="helper-text" role="status">
+                Add a reminder, then remove the new row.
+            </p>
+            <pre><code>$('#demo-reminders').append($newRow);
+$('#demo-reminders').on('click', '.demo-remove', function () {
+    $(this).closest('li').remove();
+});</code></pre>
+        </article>
+
+        <article class="demo-card" aria-labelledby="form-title">
+            <p class="eyebrow">04 / FORMS</p>
+            <h3 id="form-title">Validate and serialize a form</h3>
+            <p class="helper-text">
+                Common use: enable Submit after agreement, flag invalid fields, and collect form
+                values.
+            </p>
+            <form id="demo-profile-form" class="demo-profile-form" novalidate>
+                <label for="demo-name">Name</label>
+                <input
+                    id="demo-name"
+                    name="name"
+                    type="text"
+                    maxlength="80"
+                    required
+                    aria-describedby="demo-form-output"
+                />
+                <label for="demo-email">Email</label>
+                <input
+                    id="demo-email"
+                    name="email"
+                    type="email"
+                    maxlength="120"
+                    required
+                    aria-describedby="demo-form-output"
+                />
+                <label class="demo-checkbox-label"
+                    ><input id="demo-agree" name="agreed" value="yes" type="checkbox" /> I
+                    understand this is a local demo.</label
+                >
+                <button id="demo-form-submit" class="outline-button" type="submit" disabled>
+                    Validate and collect values
+                </button>
+            </form>
+            <p id="demo-form-output" class="demo-output" role="status">
+                Check the box to enable the button. Nothing is sent to the server.
+            </p>
+            <p class="helper-text">
+                .serialize() uses named fields and includes only checked checkboxes. Real
+                applications must also validate on the server.
+            </p>
+            <pre><code>$('#demo-form-submit').prop('disabled', !isChecked);
+// After checking the fields:
+$('#demo-form-output').text($form.serialize());</code></pre>
+        </article>
+
+        <article class="demo-card" aria-labelledby="style-title">
+            <p class="eyebrow">05 / STYLING</p>
+            <h3 id="style-title">Change classes and styles</h3>
+            <p class="helper-text">Common use: selected cards, active tabs, and visual feedback.</p>
+            <div id="demo-style-target" class="demo-output">Watch my background and text size.</div>
+            <div class="demo-actions">
+                <button
+                    id="demo-highlight"
+                    class="outline-button"
+                    type="button"
+                    aria-pressed="false"
+                >
+                    Toggle highlight
+                </button>
+                <button id="demo-enlarge" class="outline-button" type="button">Larger text</button>
+                <button id="demo-reset-style" class="outline-button" type="button">
+                    Reset style
+                </button>
+            </div>
+            <pre><code>$('#demo-style-target').toggleClass('demo-highlighted');
+$('#demo-style-target').css('font-size', '20px');
+// .removeClass() and .css('font-size', '') reset it.</code></pre>
+        </article>
+
+        <article class="demo-card" aria-labelledby="effects-title">
+            <p class="eyebrow">06 / EFFECTS</p>
+            <h3 id="effects-title">Fade a notice in and out</h3>
+            <p class="helper-text">Common use: short-lived notices, panels, and gentle feedback.</p>
+            <button
+                id="demo-fade-toggle"
+                class="outline-button"
+                type="button"
+                aria-controls="demo-fade-target"
+                aria-expanded="true"
+            >
+                Fade in / out
+            </button>
+            <div id="demo-fade-target" class="demo-output">
+                A little animation makes the change easier to follow.
+            </div>
+            <p class="helper-text">
+                .stop(true, true) prevents a queue of effects after repeated clicks. Animations are
+                instant when reduced motion is enabled.
+            </p>
+            <pre><code>$('#demo-fade-target')
+    .stop(true, true)
+    .fadeToggle(duration);
+// The guide below demonstrates .slideToggle().</code></pre>
+        </article>
+    </div>
+</section>
+
+<section class="content-panel guide-panel" aria-labelledby="guide-title">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">READ THE CODE, THEN TRY IT</p>
+            <h2 id="guide-title">Common jQuery patterns</h2>
+        </div>
+        <button
+            id="toggle-guide"
+            class="outline-button"
+            type="button"
+            aria-controls="jquery-guide"
+            aria-expanded="true"
+        >
+            Hide guide
+        </button>
+    </div>
+    <div id="jquery-guide" class="guide-grid">
+        <article>
+            <code>$(function () { … })</code>
+            <h3>Wait for the DOM</h3>
+            <p>
+                Attach behavior after the page's elements exist. This is the entry point for the
+                page's handlers.
+            </p>
+        </article>
+        <article>
+            <code>.on('submit', handler)</code>
+            <h3>Handle form events</h3>
+            <p>
+                preventDefault() stops navigation. .val() reads the fields. .on('input') and
+                .on('change') power live search.
+            </p>
+        </article>
+        <article>
+            <code>$.ajax().done().fail()</code>
+            <h3>Request JSON</h3>
+            <p>
+                The API returns students, not a whole page. Loading, failure, empty, and success
+                states are handled separately.
+            </p>
+        </article>
+        <article>
+            <code>.empty() / .append() / .text()</code>
+            <h3>Update the results</h3>
+            <p>
+                Build rows with jQuery. .text() renders student values as text, preventing them from
+                being interpreted as HTML.
+            </p>
+        </article>
+        <article>
+            <code>.on('click', '.preview-button', …)</code>
+            <h3>Delegate dynamic events</h3>
+            <p>
+                The table body stays in place while rows change. One delegated listener handles
+                buttons added by later searches.
+            </p>
+        </article>
+        <article>
+            <code>.prop() / .find() / .each()</code>
+            <h3>Work with checkboxes</h3>
+            <p>
+                Select all, clear selection, and count checked rows. .prop('checked') reads live
+                checkbox state.
+            </p>
+        </article>
+        <article>
+            <code>.closest() / .toggleClass()</code>
+            <h3>Change presentation</h3>
+            <p>
+                Selection highlights its nearest row. The compact switch changes the table's class.
+                Neither changes stored students.
+            </p>
+        </article>
+        <article>
+            <code>.data() / .attr() / .slideToggle()</code>
+            <h3>Store and reveal</h3>
+            <p>
+                Preview buttons keep their student object with .data(). The guide toggle updates
+                aria-expanded and animates the panel.
+            </p>
+        </article>
+    </div>
+</section>
+
+<section class="content-panel">
+    <p class="eyebrow">CRUD / USED BY THE STUDENT DASHBOARD</p>
+    <h2>The same helper, different HTTP methods</h2>
+    <p class="helper-text">
+        The dashboard's api() helper sends JSON for write operations. A successful response is
+        rendered into the existing page. These snippets describe the live dashboard; they are not
+        executed automatically here.
+    </p>
+    <pre><code>// GET: read a student
+api('GET', '/api/students/2').done(renderStudent);
+
+// POST: create
+api('POST', '/api/students', {
+    name: 'New Student', email: 'student@example.com', grade: 'Grade 1'
+}).done(refreshStudentsAndStatistics);
+
+// PUT: replace editable fields
+api('PUT', '/api/students/2', updatedFields).done(refreshStudentsAndStatistics);
+
+// DELETE: remove after confirmation
+api('DELETE', '/api/students/2').done(refreshStudentsAndStatistics);</code></pre>
+    <p class="helper-text">
+        JSON body example: contentType: 'application/json', data: JSON.stringify(input). Look in
+        views2/assets/students.js for the actual implementation and .fail() / .always() handlers.
+    </p>
+    <a class="text-action" href="/students">Return to the dashboard and try all four methods →</a>
+</section>
+<script src="/vendor/jquery.js"></script>
+<script>
+    // These small examples deliberately live in the EJS file for students to read.
+    // The dashboard's AJAX handlers live in views2/assets/students.js.
+    $(function () {
+        const duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 180;
+
+        // 1. Visibility: .hide(), .show(), and .toggle().
+        $('#demo-hide').on('click', function () {
+            $('#demo-visibility-target').hide();
+            $('#demo-visibility-status').text(
+                'Message is hidden; its element is still in the DOM.',
+            );
+        });
+        $('#demo-show').on('click', function () {
+            $('#demo-visibility-target').show();
+            $('#demo-visibility-status').text('Message is visible.');
+        });
+        $('#demo-toggle').on('click', function () {
+            const $target = $('#demo-visibility-target');
+            $target.toggle();
+            const hidden = $target.css('display') === 'none';
+            $('#demo-visibility-status').text(
+                hidden ? 'Message is hidden.' : 'Message is visible.',
+            );
+        });
+
+        // 2. User text uses .text(). Only our fixed, trusted markup uses .html().
+        $('#demo-message').on('input', function () {
+            const value = $(this).val();
+            $('#demo-content-output').text(value);
+            $('#demo-character-count').text(value.length);
+        });
+        $('#demo-fixed-html').on('click', function () {
+            $('#demo-content-output').html('<strong>Fixed markup</strong> becomes bold text.');
+        });
+
+        // 3. Create safe elements; delegate removal to the stable list parent.
+        $('#demo-reminder-form').on('submit', function (event) {
+            event.preventDefault();
+            const text = $('#demo-reminder').val().trim();
+            if (!text) {
+                $('#demo-reminder-status').text('Please enter a reminder first.');
+                return;
+            }
+            const $row = $('<li>').append(
+                $('<span>').text(text),
+                $('<button>', {
+                    type: 'button',
+                    class: 'outline-button demo-remove',
+                    text: 'Remove',
+                    'aria-label': 'Remove: ' + text,
+                }),
+            );
+            $('#demo-reminders').append($row);
+            $('#demo-reminder').val('').trigger('focus');
+            $('#demo-reminder-status').text(
+                'Reminder added. Its Remove button works through event delegation.',
+            );
+        });
+        $('#demo-reminders').on('click', '.demo-remove', function () {
+            $(this).closest('li').remove();
+            $('#demo-reminder-status').text('Reminder removed.');
+            $('#demo-reminder').trigger('focus');
+        });
+
+        // 4. Checkbox properties, local validation, and URL-encoded form values.
+        $('#demo-agree').on('change', function () {
+            $('#demo-form-submit').prop('disabled', !$(this).prop('checked'));
+        });
+        $('#demo-profile-form').on('submit', function (event) {
+            event.preventDefault();
+            const $name = $('#demo-name');
+            const $email = $('#demo-email');
+            const nameValid = $name.val().trim() !== '';
+            const emailValid = $email.val().trim() !== '' && $email.is(':valid');
+            $name.toggleClass('demo-invalid', !nameValid).attr('aria-invalid', String(!nameValid));
+            $email
+                .toggleClass('demo-invalid', !emailValid)
+                .attr('aria-invalid', String(!emailValid));
+            if (!nameValid || !emailValid) {
+                $('#demo-form-output').text(
+                    'Enter a name and a valid email. The invalid fields are highlighted.',
+                );
+                (!nameValid ? $name : $email).trigger('focus');
+                return;
+            }
+            if (!$('#demo-agree').prop('checked')) {
+                $('#demo-form-output').text('Please check the agreement first.');
+                return;
+            }
+            $('#demo-form-output').text('Collected locally: ' + $(this).serialize());
+        });
+
+        // 5. A class changes presentation; .css() sets an individual style.
+        $('#demo-highlight').on('click', function () {
+            const $target = $('#demo-style-target');
+            $target.toggleClass('demo-highlighted');
+            $(this).attr('aria-pressed', String($target.hasClass('demo-highlighted')));
+        });
+        $('#demo-enlarge').on('click', function () {
+            $('#demo-style-target').css('font-size', '20px');
+        });
+        $('#demo-reset-style').on('click', function () {
+            $('#demo-style-target').removeClass('demo-highlighted').css('font-size', '');
+            $('#demo-highlight').attr('aria-pressed', 'false');
+        });
+
+        // 6. Stop queued animations before starting the next fade.
+        $('#demo-fade-toggle').on('click', function () {
+            const willExpand = $(this).attr('aria-expanded') !== 'true';
+            $(this).attr('aria-expanded', String(willExpand));
+            $('#demo-fade-target').stop(true, true).fadeToggle(duration);
+        });
+    });
+</script>
+<script>
+    $(function () {
+        $('#toggle-guide').on('click', function () {
+            const expand = $(this).attr('aria-expanded') !== 'true';
+            $(this)
+                .attr('aria-expanded', String(expand))
+                .text(expand ? 'Hide guide' : 'Show guide');
+            const duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                ? 0
+                : 150;
+            $('#jquery-guide').stop(true, true).slideToggle(duration);
+        });
+        $('#try-api').on('click', function () {
+            const $button = $(this).prop('disabled', true);
+            $('#api-example-output').text('Loading JSON…');
+            $.ajax({
+                url: '/api/students/search',
+                method: 'GET',
+                dataType: 'json',
+                data: { search: $('#api-example-search').val(), page: 1 },
+            })
+                .done(function (response) {
+                    $('#api-example-output').text(JSON.stringify(response, null, 2));
+                })
+                .fail(function (xhr) {
+                    $('#api-example-output').text(
+                        xhr.responseJSON?.error?.message || 'The request failed.',
+                    );
+                })
+                .always(function () {
+                    $button.prop('disabled', false);
+                });
+        });
+    });
+</script>
+<%- include('partials/bottom') %>
